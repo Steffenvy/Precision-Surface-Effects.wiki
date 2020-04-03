@@ -21,4 +21,4 @@ SurfaceTypeMarker/SurfaceBlendMarker will be fallbacks in the case of a non-conv
 The first 2 only apply to non-convex MeshColliders when using Raycast/Spherecast (Collisions don't know the triangleIndex so it can't find the submesh).
 
 
-**SurfaceTypeMarker**/**SurfaceBlendMarker **don't need a MeshRenderer. In the case that a collider doesn't have a MeshRenderer, it is advised to use them (unless you want to default to the default SurfaceType).
+**SurfaceTypeMarker**/**SurfaceBlendMarker** don't need a MeshRenderer. In the case that a collider doesn't have a MeshRenderer, it is advised to use them (unless you want to default to the default SurfaceType).

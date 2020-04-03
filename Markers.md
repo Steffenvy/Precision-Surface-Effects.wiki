@@ -16,6 +16,7 @@ SurfaceTypeMarker/SurfaceBlendMarker will be fallbacks in the case of a non-conv
 2. Non-convex submesh material names
 3. SurfaceTypeMarker/SurfaceBlendMarker
 4. First material name
+5. Default SurfaceType
 
 The first 2 only apply to non-convex MeshColliders.
 

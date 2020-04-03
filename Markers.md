@@ -18,7 +18,7 @@ This overrides an entire object's SurfaceType Blends.
 4. First material name
 5. Default SurfaceType
 
-The first 2 only apply to non-convex MeshColliders when using Raycast/Spherecast (Collisions don't know the triangleIndex so it can't find the submesh).
+#1 and #2 only apply to non-convex MeshColliders when using Raycast/Spherecast (Collisions don't know the triangleIndex so it can't find the submesh).
+Only #3 and #5 apply when the GameObject doesn't have a MeshRenderer.
 
-Only #3 and #5 apply when the GameObject doesn't have a MeshRenderer
 **SurfaceTypeMarker**/**SurfaceBlendMarker** don't need a MeshRenderer. In the case that a collider doesn't have a MeshRenderer, it is advised to use them (unless you want to default to the default SurfaceType).

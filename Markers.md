@@ -4,7 +4,7 @@ Markers are used to override which SurfaceType/s a (non-Terrain) object represen
 This overrides the Blend of specific submeshes (by ID). You can override whichever of the submeshes you want, you don't have to override them all. If you don't override a specific submesh material, then it will attempt other methods of finding the SurfaceType/s. This requires a non-convex MeshCollider, MeshFilter, and MeshRenderer.
 
 - SurfaceTypeMarker:
-This overrides an entire object's SurfaceType in the simplest way, with no control over volume and pitch multipliers, and no blending, only one type, found using a reference string (tested if a keyword is contained within it).
+This overrides an entire object's SurfaceType in the simplest way, with no control over volume and pitch multipliers, and no blending, only one type.
 
 - SurfaceBlendMarker:
 This overrides an entire object's SurfaceType Blends.

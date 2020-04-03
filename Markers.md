@@ -12,7 +12,10 @@ This overrides an entire object's SurfaceType Blends.
 
 SurfaceTypeMarker/SurfaceBlendMarker will be fallbacks in the case of a non-convex MeshCollider. This is the attempt sequence (it will stop once it has gotten results):
 
-SurfaceBlendOverrideMarker > Non-convex submesh material names > SurfaceTypeMarker/SurfaceBlendMarker > First material name
+- SurfaceBlendOverrideMarker
+- Non-convex submesh material names
+- SurfaceTypeMarker/SurfaceBlendMarker
+- First material name
 
 The first 2 only apply to non-convex MeshColliders.
 

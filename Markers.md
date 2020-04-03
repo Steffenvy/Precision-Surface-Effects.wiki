@@ -10,7 +10,7 @@ This overrides an entire object's SurfaceType in the simplest way, with no contr
 This overrides an entire object's SurfaceType Blends.
 
 
-SurfaceTypeMarker/SurfaceBlendMarker will be fallbacks in the case of a non-convex MeshCollider. This is the attempt sequence (it will stop once it has gotten results):
+**SurfaceTypeMarker**/**SurfaceBlendMarker** will be fallbacks in the case of a non-convex MeshCollider. This is the attempt sequence (it will stop once it has gotten results):
 
 1. **SurfaceBlendOverrideMarker**
 2. Non-convex submesh material names
@@ -20,5 +20,5 @@ SurfaceTypeMarker/SurfaceBlendMarker will be fallbacks in the case of a non-conv
 
 The first 2 only apply to non-convex MeshColliders when using Raycast/Spherecast (Collisions don't know the triangleIndex so it can't find the submesh).
 
-
+Only #3 and #5 apply when the GameObject doesn't have a MeshRenderer
 **SurfaceTypeMarker**/**SurfaceBlendMarker** don't need a MeshRenderer. In the case that a collider doesn't have a MeshRenderer, it is advised to use them (unless you want to default to the default SurfaceType).

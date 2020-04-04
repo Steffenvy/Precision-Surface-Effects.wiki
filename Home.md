@@ -4,7 +4,7 @@
    
    Quite a complicated sampling system code-wise (But I've given some powerful scripts that do it for you). For example, this is the simplest way to play a sound:
 ```
-var outputs =  soundSet.data.GetRaycastSurfaceTypes(pos, dir);
+var outputs = soundSet.data.GetRaycastSurfaceTypes(pos, dir);
 outputs.Downshift();
 soundSet.surfaceTypeSounds[outputs[0].surfaceTypeID].PlayOneShot(audioSource);
 ```

@@ -13,5 +13,10 @@ and that's because:
 - I give the ability to get more than 1 output.
 - DownShift is used to smoothly cull the list to the maxCount (default is 1) and using minimumWeight (default is 0). Until you do this, it is not guaranteed to be fewer outputs than (maxCount + 1, ie. 2).
 
-
+The aforementioned scripts/components are:
+- RaycastAnimatorFeet / SpherecastAnimatorFeet - For footstep sounds
+- CollisionSounds - For impact and friction sounds
+and for testing/debugging purposes:
+- CastSoundTester - For Ray/SphereCast testing. You should just use the "Cast Sound Tester" prefab
+- ArraycastTester - For testing weights using a line of raycasts. You should just use the "Arraycast Tester" prefab
 

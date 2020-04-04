@@ -7,7 +7,7 @@ You are also given control over the minimumWeight. Any sounds with lower weight 
 
 And what that means is that the sounds will have 0.66666 and 0.33333 as their volumeMultipliers. If you set maxOutputCount to 1, the weights are NOT renormalized. The volume will still be 0.66666 "Grass".
 
-Terrains have their own blending system with their alphaMaps, which works together with this Blends system; they are accumulated for each relevant splat, and then sorted and . The sampling used for Terrain's alphaMaps is bilinear.
+Terrains have their own blending system with their alphaMaps, which works together with this Blends system; they are accumulated for each relevant splat, and then sorted and culled. The sampling used for Terrain's alphaMaps is bilinear.
 
 The string references are searched for keywords that belong to the SurfaceTypes, as usual.
 

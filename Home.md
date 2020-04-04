@@ -1,4 +1,4 @@
-There is one major thing you should keep in mind, the asset is designed to have the most control possible, which means there can be:
+###There is one major thing you should keep in mind, the asset is designed to have the most control possible, which means there can be:
    
    Many variables, including many multipliers. You can and should ignore them unless you want to control them.
    

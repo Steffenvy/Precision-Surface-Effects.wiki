@@ -1,15 +1,17 @@
 There is one major thing you should keep in mind, the asset is designed to have the most control possible, which means there can be:
-- Many variables, including many multipliers. You can and should ignore them unless you want to control them.
-- Quite a complicated sampling system code-wise (But I've given some powerful scripts that do it for you). For example, this is the simplest way to play a sound:
+   
+   Many variables, including many multipliers. You can and should ignore them unless you want to control them.
+   
+   Quite a complicated sampling system code-wise (But I've given some powerful scripts that do it for you). For example, this is the simplest way to play a sound:
 ```
 var outputs =  soundSet.data.GetRaycastSurfaceTypes(pos, dir);
 outputs.Downshift();
 soundSet.surfaceTypeSounds[outputs[0].surfaceTypeID].PlayOneShot(audioSource);
 ```
 and that's because:
-   - There are many different things you could do with the information, so it is modular.
-   - I give the ability to get more than 1 output.
-   - DownShift is used to smoothly cull the list to the maxCount (default is 1) and using minimumWeight (default is 0). Until you do this, it is not guaranteed to be fewer outputs than (maxCount + 1, ie. 2).
+- There are many different things you could do with the information, so it is modular.
+- I give the ability to get more than 1 output.
+- DownShift is used to smoothly cull the list to the maxCount (default is 1) and using minimumWeight (default is 0). Until you do this, it is not guaranteed to be fewer outputs than (maxCount + 1, ie. 2).
 
 
 

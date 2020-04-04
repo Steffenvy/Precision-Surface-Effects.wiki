@@ -12,3 +12,5 @@ Terrains have their own blending system with their alphaMaps, which works togeth
 The string references are searched for keywords that belong to the SurfaceTypes, as usual.
 
 It is not a good idea to use 50%/50% weighting if you plan to frequently use maxOutputCount=1
+
+I would recommend using 2, maybe 3 maxOutputCount. For CollisionSounds.cs this count is set by the number of AudioSources you give "impactSounds" and "frictionSounds".

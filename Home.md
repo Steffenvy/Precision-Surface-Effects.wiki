@@ -10,7 +10,7 @@ soundSet.PlayOneShot(outputs[0], audioSource);
 ```
 (For "pos" you can use `transform.position`. For dir you can use `-transform.up`, `Vector3.down`, or `Physics.gravity`)
 
-and that's because:
+And the reason it's so lengthy is because:
 - There are many different things you could do with the information, so it is modular.
 - I give the ability to get more than 1 output.
 - DownShift is used to smoothly cull the list to the maxCount (default is 1) and using minimumWeight (default is 0). Until you do this, it is not guaranteed to be fewer outputs than (maxCount + 1, i.e. 2).

@@ -13,9 +13,9 @@ This overrides an entire object's SurfaceType Blends.
 **SurfaceTypeMarker**/**SurfaceBlendMarker** will be fallbacks in the case of a non-convex MeshCollider. This is the attempt sequence (it will stop once it has gotten results):
 
 1. **SurfaceBlendOverrideMarker**
-2. Non-convex submesh material names
+2. Non-convex submesh materials (names searched for keywords, or SurfaceData's materialBlendOverrides)
 3. **SurfaceTypeMarker**/**SurfaceBlendMarker**
-4. First material name
+4. First material (name searched for keywords, or SurfaceData's materialBlendOverrides)
 5. Default SurfaceType
 
 #1 and #2 only apply to non-convex MeshColliders when using Raycast/Spherecast (Collisions don't know the triangleIndex so it can't find the submesh).

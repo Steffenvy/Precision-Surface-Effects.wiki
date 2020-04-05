@@ -31,3 +31,5 @@ And for testing/debugging purposes:
 
 ![cast-sound-tester](https://user-images.githubusercontent.com/45214197/78464213-b76ab200-76e6-11ea-9fdb-6fa52e525fc1.png)
 - **ArraycastTester** - For testing weight blending using a line of raycasts. You should just use the **"Arraycast Tester"** prefab.
+
+![arraycast-tester](https://user-images.githubusercontent.com/45214197/78464240-247e4780-76e7-11ea-8507-d8a60189d1ab.png)

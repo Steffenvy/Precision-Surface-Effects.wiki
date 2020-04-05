@@ -6,12 +6,16 @@
 ```
 var outputs = soundSet.data.GetRaycastSurfaceTypes(pos, dir);
 outputs.Downshift();
-soundSet.surfaceTypeSounds[outputs[0].surfaceTypeID].PlayOneShot(audioSource);
+var output = outputs[0];
+float volume = output.volume * output.weight;
+soundSet.surfaceTypeSounds[output.surfaceTypeID].PlayOneShot(audioSource, volume, output.pitch);
 ```
 and that's because:
 - There are many different things you could do with the information, so it is modular.
 - I give the ability to get more than 1 output.
 - DownShift is used to smoothly cull the list to the maxCount (default is 1) and using minimumWeight (default is 0). Until you do this, it is not guaranteed to be fewer outputs than (maxCount + 1, ie. 2).
+- I could add convenience functions, but I feel that if you need more control than the (following) scripts, you should get comfortable knowing the parameters you have control over.
+
 
 The aforementioned scripts/components are:
 - **RaycastAnimatorFeet** / **SpherecastAnimatorFeet** - For footstep sounds. You can pair it with a customized version of the script **%Examples - Trash%/Scripts/SimpleFootsteps.cs** for even easier use. The reason I say to customize the script **SimpleFootsteps.cs**, is because it's currently designed around a single, specific, setup, which might not be how your setup is.

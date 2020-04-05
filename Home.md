@@ -6,15 +6,20 @@
 ```
 var outputs = soundSet.data.GetRaycastSurfaceTypes(pos, dir);
 outputs.Downshift();
-var output = outputs[0];
-float volume = output.volume * output.weight;
-soundSet.surfaceTypeSounds[output.surfaceTypeID].PlayOneShot(audioSource, volume, output.pitch);
+soundSet.PlayOneShot(outputs[0], audioSource);
 ```
 and that's because:
 - There are many different things you could do with the information, so it is modular.
 - I give the ability to get more than 1 output.
 - DownShift is used to smoothly cull the list to the maxCount (default is 1) and using minimumWeight (default is 0). Until you do this, it is not guaranteed to be fewer outputs than (maxCount + 1, ie. 2).
-- I could add convenience functions, but I feel that if you need more control than the (following) scripts, you should get comfortable knowing the parameters you have control over.
+
+   If you need more control than the (following) scripts, you should get comfortable knowing the parameters you have control over though, so this is the equivalent of the last line `soundSet.PlayOneShot(outputs[0], audioSource);`
+
+```
+var output = outputs[0];
+float volume = output.volume * output.weight;
+soundSet.surfaceTypeSounds[output.surfaceTypeID].PlayOneShot(audioSource, volume, output.pitch);
+```
 
 
 The aforementioned scripts/components are:

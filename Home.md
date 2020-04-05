@@ -22,7 +22,7 @@ soundSet.surfaceTypeSounds[output.surfaceTypeID].PlayOneShot(audioSource, volume
 ```
 
 
-The aforementioned scripts/components are:
+### The aforementioned scripts/components are:
 - **RaycastAnimatorFeet** / **SpherecastAnimatorFeet** - For footstep sounds. You can pair it with a customized version of the script **%Examples - Trash%/Scripts/SimpleFootsteps.cs** for even easier use. The reason I say to customize the script **SimpleFootsteps.cs**, is because it's currently designed around a single, specific, setup, which might not be how your setup is.
 - **CollisionSounds** - For impact and friction sounds
 and for testing/debugging purposes:

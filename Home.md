@@ -8,6 +8,8 @@ var outputs = soundSet.data.GetRaycastSurfaceTypes(pos, dir);
 outputs.Downshift();
 soundSet.PlayOneShot(outputs[0], audioSource);
 ```
+(For "pos" you can use `transform.position`. For dir you can use `-transform.up`, `Vector3.down`, or `Physics.gravity`)
+
 and that's because:
 - There are many different things you could do with the information, so it is modular.
 - I give the ability to get more than 1 output.

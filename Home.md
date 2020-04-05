@@ -15,7 +15,7 @@ And the reason it's so lengthy is because:
 - I give the ability to get more than 1 output.
 - DownShift is used to smoothly cull the list to the maxCount (default is 1) and using minimumWeight (default is 0). Until you do this, it is not guaranteed to be fewer outputs than (maxCount + 1, i.e. 2).
 
-If you need more control than the (following) scripts, you should start getting comfortable knowing the parameters you have control over though. This is the equivalent of the last line `soundSet.PlayOneShot(outputs[0], audioSource);`
+If you need more control than the (following) scripts, you should start getting comfortable knowing the parameters you have control over though. This is the equivalent of the last line (`soundSet.PlayOneShot(outputs[0], audioSource);`):
 
 ```
 var output = outputs[0];

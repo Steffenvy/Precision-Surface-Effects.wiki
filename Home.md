@@ -28,5 +28,5 @@ soundSet.surfaceTypeSounds[output.surfaceTypeID].PlayOneShot(audioSource, volume
 
 And for testing/debugging purposes:
 - **CastSoundTester** - For Ray/SphereCast testing. You should just use the **"Cast Sound Tester"** prefab.
-![Cast Sound Tester](Images/Cast-Sound-Tester.PNG)
+![Cast Sound Tester](Images/cast-sound-tester.png)
 - **ArraycastTester** - For testing weight blending using a line of raycasts. You should just use the **"Arraycast Tester"** prefab.

@@ -27,6 +27,6 @@ soundSet.surfaceTypeSounds[output.surfaceTypeID].PlayOneShot(audioSource, volume
 - **CollisionSounds** - For impact and friction sounds
 
 And for testing/debugging purposes:
-- **CastSoundTester** - For Ray/SphereCast testing. You should just use the "Cast Sound Tester" prefab
-- **ArraycastTester** - For testing weights using a line of raycasts. You should just use the "Arraycast Tester" prefab
+- **CastSoundTester** - For Ray/SphereCast testing. You should just use the **"Cast Sound Tester"** prefab
+- **ArraycastTester** - For testing weights using a line of raycasts. You should just use the **"Arraycast Tester"** prefab
 

@@ -13,7 +13,7 @@ soundSet.PlayOneShot(outputs[0], audioSource);
 And the reason it's so lengthy is because:
 - There are many different things you could do with the information, so it is modular.
 - I give the ability to get more than 1 output.
-- DownShift is used to smoothly cull the list to the maxCount (default is 1) and using minimumWeight (default is 0). Until you do this, it is not guaranteed to be fewer outputs than (maxCount + 1, i.e. 2).
+- DownShift is used to smoothly cull the list to the maxCount (default is 1) and using minimumWeight (default is 0). Until you do this, it is not guaranteed to be maxCount or fewer.
 
 If you need more control than the (following) scripts, you should start getting comfortable knowing the parameters you have control over though. This is the equivalent of the last line (`soundSet.PlayOneShot(outputs[0], audioSource);`):
 
@@ -27,7 +27,7 @@ soundSet.surfaceTypeSounds[output.surfaceTypeID].PlayOneShot(audioSource, volume
 ### The aforementioned scripts/components are:
 - **RaycastFeet** / **SpherecastFeet** - For footstep sounds. You can pair it with a customized version of the script **%Examples - Trash%/Example Scripts/SimpleFootsteps.cs** for even easier use. The reason I say to customize the script **SimpleFootsteps.cs**, is because it's currently designed around a single, specific, setup, which might not be how your setup is. Alternatively you could use the script alone, and use animation events to trigger the PlayFootSound(footID) function, however that wouldn't modulate the volume/pitch depending on the speed: walking/running/crouching, so instead you could use a setup like the script: **AnimatorEventFootsteps.cs**
 
-- **CollisionSounds** - For impact and friction sounds.
+- **CollisionSounds** - For impact and friction sounds/particles.
 
 And for testing/debugging purposes:
 - **CastSoundTester** - For Ray/SphereCast testing. You should just use the **"Cast Sound Tester"** prefab.

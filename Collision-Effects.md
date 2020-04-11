@@ -76,6 +76,10 @@ This shares a lot of similar fields to the Impact Sounds, these are the differen
 `float pitchBySpeed`
 - Be careful with this, because it can make the sounds feel robotic if the value is too high, and in that case it might even be best to not increase the pitch at all.
 
+#### Amounts
+`float rollingAmount` - `float slidingAmount`
+- These multiply the rolling speed(velocity of the Rigidbody's center)/sliding speed(velocity at the contact point) respectively (afterwhich they are added together). This is then used with volumeFaderBySpeedRange to fade the volume of the friction sound.
+
 #### Rates
 `float clipChangeSmoothTime`
 - This is the time in seconds that it takes to fade away a friction sound when the AudioSource is wanted for another SurfaceType

@@ -38,3 +38,5 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
 - These are used to easily scale certain aspects of the sounds, for example if you want to scale up a sphere you likely want to:
    - Scale the pitch down
    - Scale the speed down
+   - Scale the force down
+- Volume multiplier is almost the same as force multiplier, however the force multiplier also affects the force tested against `forceChangeToImpact`.

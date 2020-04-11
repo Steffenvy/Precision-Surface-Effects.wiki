@@ -3,7 +3,7 @@ Hardness is a part of the SurfaceOutputs result that you get from sampling. You 
 To me I think of the (arbitrary unit) of hardness to be similar to this:
 - Flesh: on average .25 (although bones can make the hardness more like .5)
 - Dirt: .5
-- Wood: 1
+- Wood: 1 - I generally use wood as the "reference"
 - Hollow Metal: 2
 - Rock: 3
 - Metal: 4

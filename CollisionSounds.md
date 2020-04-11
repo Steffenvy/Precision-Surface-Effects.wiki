@@ -46,8 +46,10 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
 - You specify which audiosources you want to play sounds with. They can be all the same (for impactSounds only) because it uses PlayOneShot, but that would break support for different pitchMultipliers.
 `float minimumTypeWeight`
 - The minimum SurfaceType weight to consider
+
 #### Volume
 `float volumeByForce`
 - How much force (multiplied by forceMultiplier btw) for how much volume
+
 `Vector2 volumeFaderBySpeedRange `
 - The range of speed that fades the sounds. Any speed at or lower than the `x` value multiplies the volume by 0, any speed higher or equal to the `y` value multiplies the volume by 1.

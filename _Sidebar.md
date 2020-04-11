@@ -6,7 +6,7 @@
 # Assets
  [Particles](Particles)
 
-#Scripts
+# Scripts
  [Collision Sounds](CollisionSounds)
 
  [Footsteps](Footsteps)

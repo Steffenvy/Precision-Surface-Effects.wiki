@@ -127,3 +127,15 @@ This multiplies the force that is along the contact normal, because friction sou
 - These allow you control over how much of Friction/Impact is taken into account
 - Friction Sound only contributes if it's enabled
 
+## Particles
+`ParticlesType particlesType`
+- Enum that allows you to decide when to create particles within `None, ImpactOnly, ImpactAndFriction`
+
+`SurfaceParticleSet particleSet`
+- Which ParticleSet to use for particles. If the SurfaceData assigned to it is not the same as the one assigned to the SurfaceSoundSet `soundSet`, it will sample the SurfaceTypes twice, which is not very performant.
+
+`float minimumTypeWeight`
+- The minimum SurfaceType weight to consider
+
+`float selfHardness`
+- Different surfaces can define the hardnesses they represent. (I would have liked to do a physically based system for PSE (but PhysX is not good enough for it), and this is a sign of my wishes for it). An impact's duration is not the same as Time.fixedDeltaTime, nor should it be 0 like PhysX attempts to resolve things to, but instead it (should) take place over a longer period of time. For example, a metal sphere hitting dirt should take a longer time to bounce than if it hit concrete. So to find my (highly) approximated impact duration, I use this: `1 / Mathf.Max(0.00000001f, particles.selfHardness * soundOutputs.hardness);`. The reason to find the impact duration is to find the peak forces involved (to divide the impulse by the duration) to scale the particles in the SurfaceParticles script, so that bigger collisions should have bigger particles. 

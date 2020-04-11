@@ -1,4 +1,4 @@
-Depending on "maxOutputCount", you can receive more than 1 SoundType. The highest "weighted" sounds will be given priority when culling the list to the max count. 
+Depending on "maxOutputCount", you can receive more than 1 SoundType. The highest weighted sounds will be given priority when culling the list to the max count. 
 You are also given control over the minimumWeight. Any sounds with lower weight than this are smoothly culled away, this means that even if a surface has e.g. 1% weight of dirt, it doesn't have to waste resources playing that sound (so long as the minimumWeight you set is 0.01 or larger). 
 
 "Blends" refers to a set of surfaceTypes which have individual control over their respective weights, which are internally normalized. For example you could have a Blends group of 2: 

@@ -8,7 +8,7 @@ Warning: Using CollisionEffects on a fast downward rigidbody which is not 'Conti
 The **maxVolume** settings are essentially only to make the game more pleasant, because with massive objects the volume would hurt your ear, especially so in real life with such huge impacts, but games are meant to be fun.
 
 
-If a lot of sounds are occurring, there can be quite a lot of popping if you don't increase your "Max Real Voices" in project settings' audio tab
+_**If a lot of sounds are occurring, there can be quite a lot of popping if you don't increase your "Max Real Voices" in project settings' audio tab**_
 
 
 # Script

@@ -40,3 +40,13 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
    - Scale the speed down
    - Scale the force down
 - Volume multiplier is almost the same as force multiplier, however the force multiplier also affects the force tested against `forceChangeToImpact`.
+
+### Impact Sound
+`AudioSource[] audioSources`
+- You specify which audiosources you want to play sounds with. They can be all the same (for impactSounds only) because it uses PlayOneShot, but that would break support for different pitchMultipliers.
+`float minimumTypeWeight`
+- The minimum SurfaceType weight to consider
+#### Volume
+`float volumeByForce`
+How much force (multiplied by forceMultiplier btw) for how much volume
+ 

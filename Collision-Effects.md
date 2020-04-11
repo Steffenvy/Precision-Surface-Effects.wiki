@@ -31,8 +31,8 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
 - This is the soundSet used for the Impact and Friction sound
 
 ### Scaling
-`float speedMultiplier`
-`float forceMultiplier`
+`float soundSpeedMultiplier`
+`float soundForceMultiplier`
 `float totalVolumeMultiplier`
 `float totalPitchMultiplier`
 - These are used to easily scale certain aspects of the sounds, for example if you want to scale up a sphere you likely want to:
@@ -40,6 +40,7 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
    - Scale the speed down
    - Scale the force down
 - Volume multiplier is almost the same as force multiplier, however the force multiplier also affects the force tested against `forceChangeToImpact`.
+- These scalers apply only to sounds, not particles.
 
 ### Impact Sound
 `AudioSource[] audioSources`
@@ -138,4 +139,16 @@ This multiplies the force that is along the contact normal, because friction sou
 - The minimum SurfaceType weight to consider
 
 `float selfHardness`
-- Different surfaces can define the hardnesses they represent. (I would have liked to do a (proper) physically based system for PSE (but PhysX is not good enough for it), and this is a sign of my wishes for it). An impact's duration is not the same as Time.fixedDeltaTime, nor should it be 0 like PhysX attempts to resolve things to, but instead it (should) take place over a longer period of time. For example, a metal sphere hitting dirt should take a longer time to bounce than if it hit concrete. So to find my (extremely) approximated impact duration, I use this: `IMPACT_DURATION_CONSTANT / Mathf.Max(0.00000001f, particles.selfHardness * soundOutputs.hardness);`. The reason to find the impact duration is to find the peak forces involved (force = impulse / duration) to scale the particles in the SurfaceParticles script, so that bigger collisions (bigger forces) should have bigger particles. 
+- Different surfaces can define the hardnesses they represent. (I would have liked to do a (proper) physically based system for PSE (but PhysX is not good enough for it), and this is a sign of my wishes for it). An impact's duration is not the same as Time.fixedDeltaTime, nor should it be 0 like PhysX attempts to resolve things to, but instead it (should) take place over a longer period of time. For example, a metal sphere hitting dirt should take a longer time to bounce than if it hit concrete. So to find my (extremely) approximated impact duration, I use this: `IMPACT_DURATION_CONSTANT / Mathf.Max(0.00000001f, particles.selfHardness * soundOutputs.hardness);`. The reason to find the impact duration is to find the peak forces involved (force = impulse / duration) to scale the particles in the SurfaceParticles script, so that bigger collisions (bigger forces) should have bigger particles.
+
+`float particleCountMultiplier `
+- Multiplies the number of particles created
+
+`float particleSizeMultiplier`
+- Multiplies the size of particles created
+
+`float minimumParticleShapeRadius`
+- This is added to the radius calculated for the ParticleSystem's Shape, so if the calculated radius is 3 and this is .3, the total radius of the shape is 3.3. The reason for that is a big sphere would likely have a larger contact area with the ground (because of deformation, which is not a concept in PhysX), and therefore the particles should be created around a larger area.
+
+`Vector2 faderBySpeedRange`
+- This fades the number of particles created depending on the speed. (the multiplier `soundSpeedMultiplier` doesn't affect it)

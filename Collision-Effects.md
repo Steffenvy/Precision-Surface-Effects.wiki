@@ -96,6 +96,9 @@ This shares a lot of similar fields to the Impact Sounds, these are the differen
 This multiplies the force that is along the contact normal, because friction sound generally cares most about forces perpendicular to the surface normal. 
 
 ### Vibration Sound
+`AudioSource audioSource`
+- The AudioSource used for the vibration sound
+
 `bool doVibrationSound`
 - You can disable the vibration sound (for performance)
 

@@ -31,7 +31,10 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
 - This is the soundSet used for the Impact and Friction sound
 
 ### Scaling
-`float speedMultiplier` - `float forceMultiplier` - `float totalVolumeMultiplier` - `float totalPitchMultiplier`
+`float speedMultiplier`
+`float forceMultiplier`
+`float totalVolumeMultiplier`
+`float totalPitchMultiplier`
 - These are used to easily scale certain aspects of the sounds, for example if you want to scale up a sphere you likely want to:
    - Scale the pitch down
    - Scale the speed down

@@ -7,16 +7,15 @@ You are also given control over the minimumWeight. Any sounds with lower weight 
 
 And what that means is that the sounds will have 0.66666 and 0.33333 as their volumeMultipliers. If you set maxOutputCount to 1, the weights are NOT renormalized. The volume will still be 0.66666 "Grass".
 
-### Gradiented Blending
-Terrains have their own blending system with their alphaMaps, which works together with this Blends system; they are accumulated for each relevant splat, and then sorted and culled. The sampling used for Terrain's alphaMaps is bilinear.
-
-The component SurfaceBlendMapMarker allows similar functionality for non-convex MeshColliders, although I don't give support for generating the Texture/s, which should ideally be normalized and complete (the sum of all the BlendMaps' channels equaling 1).
-
-
-### 
 
 The string references are searched for keywords that belong to the SurfaceTypes, as usual.
 
 It is not a good idea to use 50%/50% weighting if you plan to frequently use maxOutputCount=1
 
 I would recommend using 2, maybe 3 maxOutputCount. For CollisionSounds.cs this count is set by the number of AudioSources you give "impactSounds" and "frictionSounds". You could provide the same "impactSounds" AudioSource multiple times (because it uses PlayOneShot), however the pitches will all be the same, which breaks the support for different pitchMultipliers.
+
+
+### Gradiented Blending
+Terrains have their own blending system with their alphaMaps, which works together with this Blends system; they are accumulated for each relevant splat, and then sorted and culled. The sampling used for Terrain's alphaMaps is bilinear.
+
+The component SurfaceBlendMapMarker allows similar functionality for non-convex MeshColliders, although I don't give support for generating the Texture/s, which should ideally be normalized and complete (the sum of all the BlendMaps' channels equaling 1).

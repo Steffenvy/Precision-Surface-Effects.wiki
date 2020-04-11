@@ -15,7 +15,8 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
 
 `bool findMeshColliderSubmesh`
 - If enabled, it will use a raycast to find the submesh of a non-convex MeshCollider
-###Impacts
+
+### Impacts
 
 `float impactCooldown`
 - This prevents multiple impacts shortly after each other
@@ -25,3 +26,6 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
 - This allows an impact to be generated during OnCollisionStay if the change in forces is sudden enough. This is useful because frequently an object will tilt and fall while remaining in contact, but a sound should still be made
 - This is that threshold, the change required
 
+### Sounds
+`SurfaceSoundSet soundSet`
+- This is the soundSet used for the Impact and Friction sound

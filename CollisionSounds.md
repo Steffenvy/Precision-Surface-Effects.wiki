@@ -22,8 +22,7 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
 
 
 `bool doImpactByForceChange`
-- This allows an impact to be generated during OnCollisionStay if the change in forces is sudden enough. This is useful because frequently an object will tilt and fall while remaining in contact, but a sound should still be made
-
 `float forceChangeToImpact`
+- This allows an impact to be generated during OnCollisionStay if the change in forces is sudden enough. This is useful because frequently an object will tilt and fall while remaining in contact, but a sound should still be made
 - This is that threshold, the change required
 

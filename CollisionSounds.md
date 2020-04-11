@@ -13,6 +13,6 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
 
 # Script
 
-bool findMeshColliderSubmesh
+`bool findMeshColliderSubmesh`
 - If enabled, it will use a raycast to find the submesh of a non-convex MeshCollider
 

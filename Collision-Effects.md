@@ -63,7 +63,7 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
 The default pitch at 0 speed
 
 `float pitchBySpeed`
-This increases the pitch by the speed.
+This increases/decreases the pitch by the speed. (I would recommend decreasing for impact sounds)
 
 ### Friction Sound
 `bool doFrictionSound`
@@ -74,7 +74,9 @@ This shares a lot of similar fields to the Impact Sounds, these are the differen
 - They can't be all the same
 
 `float pitchBySpeed`
+- It should only be a positive value for friction sounds.
 - Be careful with this, because it can make the sounds feel robotic if the value is too high, and in that case it might even be best to not increase the pitch at all.
+
 
 #### Amounts
 `float rollingAmount` - `float slidingAmount`

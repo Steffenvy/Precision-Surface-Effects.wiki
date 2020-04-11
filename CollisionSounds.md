@@ -53,3 +53,15 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
 
 `Vector2 volumeFaderBySpeedRange `
 - The range of speed that fades the sounds. Any speed at or lower than the `x` value multiplies the volume by 0, any speed higher or equal to the `y` value multiplies the volume by 1.
+
+`float maxVolume`
+- To clamp the volume, to prevent massive objects from irritating the player's ears (like they would realistically, in real life).
+
+#### Pitch
+`float basePitch`
+The default pitch at 0 speed
+
+`float pitchBySpeed`
+This increases the pitch by the speed. Be careful with this though, because it can make the sounds feel robotic if the value is too high, and in that case it might even be best to not increase the pitch at all.
+
+ 

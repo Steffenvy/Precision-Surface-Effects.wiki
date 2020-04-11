@@ -1,3 +1,6 @@
+You should look at the examples, especially about the CollisionSounds script. Because a lot of the default script values are arbitrary, but the proper values are assigned to the prefabs, depending on what sounds good, but that means that the values aren't magic numbers either, they're just the numbers that they were left at after solving the audio problems that came up.
+
+
 ### There is one major thing you should keep in mind, the asset is designed to have the most control possible, which means there can be:
    
    Many variables, including many multipliers. You can and should ignore them unless you want to control them.

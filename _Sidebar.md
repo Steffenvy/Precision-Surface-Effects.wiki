@@ -7,7 +7,7 @@
  [Particles](Particles)
 
 ## Scripts
- [Collision Sounds](CollisionSounds)
+ [Collision Effects](Collision-Effects)
 
  [Footsteps](Footsteps)
 

@@ -75,7 +75,7 @@ This shares a lot of similar fields to the Impact Sounds, these are the differen
 
 `float pitchBySpeed`
 - It should only be a positive value for friction sounds.
-- Be careful with this, because it can make the sounds feel robotic if the value is too high, and in that case it might even be best to not increase the pitch at all.
+- Be careful with this, because it can make the sounds feel robotic if the value is too high.
 
 
 #### Amounts

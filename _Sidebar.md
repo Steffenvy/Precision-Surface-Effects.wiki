@@ -3,10 +3,12 @@
 
  [Markers](Markers)
 
+# Assets
+ [Particles](Particles)
 
+#Scripts
  [Collision Sounds](CollisionSounds)
 
- [Particles](Particles)
- 
+ [Footsteps](Footsteps)
 
  [Coding Yourself](Coding-Yourself)

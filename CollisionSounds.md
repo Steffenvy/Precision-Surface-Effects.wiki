@@ -49,4 +49,5 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
 #### Volume
 `float volumeByForce`
 How much force (multiplied by forceMultiplier btw) for how much volume
- 
+ `Vector2 volumeFaderBySpeedRange `
+The range of speed that fades the sounds. Any speed at or lower than the `x` value multiplies the volume by 0, any speed higher or equal to the `y` value multiplies the volume by 1.

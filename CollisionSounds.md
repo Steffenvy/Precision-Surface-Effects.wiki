@@ -26,6 +26,12 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
 - This allows an impact to be generated during OnCollisionStay if the change in forces is sudden enough. This is useful because frequently an object will tilt and fall while remaining in contact, but a sound should still be made
 - This is that threshold, the change required
 
-### Sounds
+## Sounds
 `SurfaceSoundSet soundSet`
 - This is the soundSet used for the Impact and Friction sound
+
+### Scaling
+`float speedMultiplier` - `float forceMultiplier` - `float totalVolumeMultiplier` - `float totalPitchMultiplier`
+- These are used to easily scale certain aspects of the sounds, for example if you want to scale up a sphere you likely want to:
+   - Scale the pitch down
+   - Scale the speed down

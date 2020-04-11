@@ -43,7 +43,7 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
 
 ### Impact Sound
 `AudioSource[] audioSources`
-- You specify which audiosources you want to play sounds with. They can be all the same (for impactSounds only) because it uses PlayOneShot, but that would break support for different pitchMultipliers.
+- You specify which audiosources you want to play sounds with. They can be all the same because it uses PlayOneShot, but that would break support for different pitchMultipliers.
 `float minimumTypeWeight`
 - The minimum SurfaceType weight to consider
 
@@ -62,6 +62,46 @@ If a lot of sounds are occurring, there can be quite a lot of popping if you don
 The default pitch at 0 speed
 
 `float pitchBySpeed`
-This increases the pitch by the speed. Be careful with this though, because it can make the sounds feel robotic if the value is too high, and in that case it might even be best to not increase the pitch at all.
+This increases the pitch by the speed.
 
- 
+### Friction Sound
+`bool doFrictionSound`
+- You can disable friction sounds (for performance)
+
+This shares a lot of similar fields to the Impact Sounds, these are the differences:
+`AudioSource[] audioSources`
+- They can't be all the same
+
+`float pitchBySpeed`
+- Be careful with this, because it can make the sounds feel robotic if the value is too high, and in that case it might even be best to not increase the pitch at all.
+
+#### Rates
+`float clipChangeSmoothTime`
+- This is the time in seconds that it takes to fade away a friction sound when the AudioSource is wanted for another SurfaceType
+
+`SmoothTimes volumeSmoothTimes`
+- This contains `float up` and `float down`, which are the time in seconds that the volume is smoothly interpolated, up if the target volume is higher than the current volume, down if not. I believe it is good to separate up/down control. This is especially important because the physics (FixedUpdate) interval is not the same as the default, Update.
+
+`float pitchSmoothTime`
+- This is the time in seconds to smoothly interpolate the pitch
+
+`float frictionNormalForceMultiplier `
+This multiplies the force that is along the contact normal, because friction sound generally cares most about forces perpendicular to the surface normal. 
+
+### Vibration Sound
+`bool doVibrationSound`
+- You can disable the vibration sound (for performance)
+
+`float volumeByForce`
+Scales the volume by the forces involved
+
+`float basePitch`
+The default pitch at 0 speed
+
+`float pitchBySpeed`
+Increases the pitch by the speeds involved
+
+`float smoothTime`
+This is used to interpolate the pitch and volume. The reason it's needed is because the physics (FixedUpdate) interval is not the same as the default, Update. This is mostly put into effect for when the volume increases (such as on impact) because the decay rates smoothly decrease the volume.
+
+

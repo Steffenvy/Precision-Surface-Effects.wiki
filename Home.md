@@ -29,6 +29,10 @@ soundSet.surfaceTypeSounds[output.surfaceTypeID].PlayOneShot(audioSource, volume
 
 
 ### The aforementioned scripts/components are:
+- **SurfaceEffectsBase** - This is a basic class you can inherit from, and then you'd call the function `Play(audioSources, pos, dir, impulse, speed)` and it would take care of Sounds and Particles using a Raycast. 
+
+- **GunShooter** is a good demonstration of implementing from **SurfaceEffectsBase**. The `Play` function returns the SurfaceOutputs it finds, and **GunShooter** uses that to relocate the AudioSources to the impact position. If you need your gunfire to be more rapid, you could cycle through a couple AudioSource sets, or perhaps you could use an AudioSource pool.
+
 - **RaycastFeet** / **SpherecastFeet** - For footstep sounds. You can pair it with a customized version of the script **%Examples - Trash%/Example Scripts/SimpleFootsteps.cs** for even easier use. The reason I say to customize the script **SimpleFootsteps.cs**, is because it's currently designed around a single, specific, setup, which might not be how your setup is. Alternatively you could use the script alone, and use animation events to trigger the PlayFootSound(footID) function, however that wouldn't modulate the volume/pitch depending on the speed: walking/running/crouching, so instead you could use a setup like the script: **AnimatorEventFootsteps.cs**
 
 - **CollisionSounds** - For impact and friction sounds/particles.

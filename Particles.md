@@ -1,6 +1,9 @@
-You can override the particles for a ParticleSet in a Blend by using a ParticleOverrides asset. 
+## SurfaceParticleSet
 
-SurfaceParticles has the ability to 
+
+
+## SurfaceParticleOverrides
+You can override the particles for a ParticleSet in a Blend by using a ParticleOverrides asset. 
 
 
 ## SurfaceParticles.cs Script

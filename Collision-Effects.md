@@ -77,6 +77,8 @@ This shares a lot of similar fields to the Impact Sounds, these are the differen
 - It should only be a positive value for friction sounds.
 - Be careful with this, because it can make the sounds feel robotic if the value is too high.
 
+`float maxForce`
+- This clamps the forces so that it doesn't get hung up on too large volumes for too long.
 
 #### Amounts
 `float rollingAmount` - `float slidingAmount`
@@ -125,7 +127,7 @@ This multiplies the force that is along the contact normal, because friction sou
 - The decay that doesn't regard itself with the size of the current force, it is a multiplier like this: `*= 1 / (1 + Time.deltaTime * exponentialDecay)`
 
 `float linearDecay`
-- Linearly decreases the force. This is helpful to silence the volume quickly, because the exponential decay would never reach 0, and at small values it would remain an active AudioSource (although I do check audibility based on the arbitrary constant: `0.00000001f`).
+- Linearly decreases the force. This is helpful to silence the volume quickly, because the exponential decay would never reach 0, and at small values it would remain an active AudioSource (although I do check audibility based on the arbitrary constant: `0.00001`).
 
 #### Contribution
 `float frictionForceMultiplier`
@@ -149,12 +151,14 @@ This multiplies the force that is along the contact normal, because friction sou
 
 `float selfHardness`
 - Different surfaces can define the hardnesses they represent. (I would have liked to do a (proper) physically based system for PSE (but PhysX is not good enough for it), and this is a sign of my wishes for it). An impact's duration is not the same as Time.fixedDeltaTime, nor should it be 0 like PhysX attempts to resolve things to, but instead it (should) take place over a longer period of time. For example, a metal sphere hitting dirt should take a longer time to bounce than if it hit concrete. So to find my (extremely) approximated impact duration, I use this: `IMPACT_DURATION_CONSTANT / Mathf.Max(0.00000001f, particles.selfHardness * soundOutputs.hardness);`. The reason to find the impact duration is to find the peak forces involved (force = impulse / duration) to scale the particles in the SurfaceParticles script, so that bigger collisions (bigger forces) should have bigger particles.
+`Color selfColor`
+- This is used to color the particles if the particles are considered "self" particles
 
-`float particleCountMultiplier `
-- Multiplies the number of particles created
+`ParticleMultipliers selfMultipliers`
+- These multiply the count and size of particles that are considered "self" particles
 
-`float particleSizeMultiplier`
-- Multiplies the size of particles created
+`ParticleMultipliers otherMultipliers`
+- These multiply the count and size of particles that are considered "other" particles
 
 `float minimumParticleShapeRadius`
 - This is added to the radius calculated for the ParticleSystem's Shape, so if the calculated radius is 3 and this is .3, the total radius of the shape is 3.3. The reason for that is a big sphere would likely have a larger contact area with the ground (because of deformation, which is not a concept in PhysX), and therefore the particles should be created around a larger area.

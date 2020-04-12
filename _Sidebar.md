@@ -5,6 +5,8 @@
 
  [Self vs Other](Self-vs-Other)
 
+ [Hardness](Hardness)
+
 ## Assets
  [Particles](Particles)
 

@@ -13,7 +13,7 @@
    - `bool flipSelf`
       - If you want to reverse the ("self"/"other") perspective of the particles from the one the prefab was created with (its `selfType` enum field).
    - `bool isBoth`
-      - If you want the particles to be applied to both the "self" and "other" perspectives; ie, if this SurfaceParticleSet is designed to be used for an interaction from "self" SurfaceType x, against the "other" SurfaceTypeParticles x, where x==x (metal-x-metal, wood-x-wood, plastic-x-plastic). Or more succinctly: if this SurfaceType is the same as the one this SurfaceParticleSet will be used on.
+      - If you want the particles to be applied to both the "self" and "other" perspectives; ie, if this SurfaceParticleSet is designed to be used for an interaction from "self" SurfaceType x, against the "other" SurfaceTypeParticles x, where x==x (metal-metal, wood-wood, plastic-plastic). Or more succinctly: if this SurfaceType is the same as the one this SurfaceParticleSet will be used on.
 
 You provide the prefabs to be used for the SurfaceTypes. You can also control the count/size multipliers, whether to flip the particles, or even make the particles be created from both objects involved.
 

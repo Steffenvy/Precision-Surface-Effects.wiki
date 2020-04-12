@@ -35,7 +35,7 @@ soundSet.surfaceTypeSounds[output.surfaceTypeID].PlayOneShot(audioSource, volume
 
 - **RaycastFeet** / **SpherecastFeet** - For footstep sounds. You can pair it with a customized version of the script **%Examples - Trash%/Example Scripts/SimpleFootsteps.cs** for even easier use. The reason I say to customize the script **SimpleFootsteps.cs**, is because it's currently designed around a single, specific, setup, which might not be how your setup is. Alternatively you could use the script alone, and use animation events to trigger the PlayFootSound(footID) function, however that wouldn't modulate the volume/pitch depending on the speed: walking/running/crouching, so instead you could use a setup like the script: **AnimatorEventFootsteps.cs**
 
-- **CollisionSounds** - For impact and friction sounds/particles.
+- **CollisionSounds** - For impact and friction sounds/particles, as well as vibration sound.
 
 And for testing/debugging purposes:
 - **CastSoundTester** - For Ray/SphereCast testing. You should just use the **"Cast Sound Tester"** prefab.

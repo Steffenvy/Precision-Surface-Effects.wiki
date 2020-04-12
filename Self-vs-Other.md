@@ -8,8 +8,8 @@ However they are separated into 2 fields:
 
 No matter where you find these fields, they all mean the same thing:
 
-- "Self" -> The object querying (The colliding object)
-- "Other" -> The object being queried (The object being collided against)
+- "Self" -> The object querying/The colliding object
+- "Other" -> The object being queried/The object being collided against
 
 The difference between which is which is:
 **Self is the object that is sampling the surface types of the other object. **

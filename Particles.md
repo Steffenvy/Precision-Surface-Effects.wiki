@@ -54,7 +54,7 @@ This is an asset that overrides the particles used for an interaction with given
 - This is similar to `inheritAmount`, but it gives the ability to shift the inherited velocity toward one of the objects, such as if you set the range to be (0.5, 1), and it doesn't care about the weighted average velocity: if you set the range to be (0.5, 0.5) then the velocity inherited will always be the straight up average between the velocities.
 
 `bool setColor`
-- Whether or not you want the color to be multiplied into the particles. This shouldn't be the case if the particles represent for example dust clouds or sparks.
+- Whether or not you want the color to be multiplied into the particles. This shouldn't be the case if the particles represent for example dust clouds or sparks. This actually multiplies the startColor/s of the ParticleSystem (supports the modes "Color" and "Random Between Two Colors")
 
 `float shapeRadiusScaler`
 - Collisions find an approximated collision surface radius (used in the ParticleSystem's shape module) by finding the average distance of the contact points to the average contact position. This is not a very good model, because e.g. boxes don't have a circular contact area. This field multiplies the radius found; it should perhaps be something like `0.5`.

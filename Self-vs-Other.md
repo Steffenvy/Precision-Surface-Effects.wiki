@@ -27,4 +27,4 @@ You _need_ to remember that "self" means the object that is testing for SurfaceT
 _**"Other" is always the object being queried. "Self" is the object that is querying.**_
 
 
-The object "other" needs to be able to be tested for what SurfaceType it represents, which means it needs a Marker or a valid Material name.
+The object "other" needs to indicate what SurfaceType it represents; it needs a Marker or a valid Material name.

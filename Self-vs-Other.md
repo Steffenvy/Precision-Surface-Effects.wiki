@@ -28,3 +28,16 @@ _**"Other" is always the object being queried. "Self" is the object that is quer
 
 
 The object "other" needs to indicate what SurfaceType it represents; it needs a Marker or a valid Material name.
+
+
+### Flipping
+
+In ParticleSets and ParticleOverrides, you have control over the booleans: `flipSelf` and `isBoth`.
+What FlipSelf does is it reverses the selfType of the SurfaceParticles prefab/s. The idea is that a SurfaceParticles prefab is designed around either: 
+- The particles coming from "other", the "damage" particles (shrapnel/fragments).
+- The particles coming from "self"
+- Both
+
+The perspective of how you make these prefabs matters, sparks are particles created FROM a metal ball striking stone. Stone particles are created FROM the stone being striked.
+
+But if you make one of these prefabs with the opposite perspective, the boolean `flipSelf` will reverse the perspective without you needing to create a prefab variant with an override. And the boolean `isBoth` means the particles will be created from both perspectives, this is how it should be in the case of Stone-x-Stone or Metal-x-Metal or Wood-x-Wood, etc.

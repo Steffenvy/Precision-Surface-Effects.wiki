@@ -1,5 +1,7 @@
 ## SurfaceParticleSet
 
+This is an asset that defines the particles to be used in an interaction with certain SurfaceTypes
+
 `SurfaceData data`
 - This is the SurfaceData asset used to define the SurfaceTypes
 
@@ -17,7 +19,7 @@
 
 
 ## SurfaceParticleOverrides
-You can override the particles for a ParticleSet in a Blend by using a ParticleOverrides asset. 
+This is an asset that overrides the particles used for an interaction with given ParticleSets, against the objects that are relevant to the Blends that reference this (A (blend-using) Marker's gameObject, gameObjects that use a material used in a material blend override, etc.).
 
 `Override[] overrides`
 - Override is a class that overrides the interaction for a given SurfaceParticleSet:

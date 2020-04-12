@@ -33,5 +33,13 @@ SurfaceParticles has the ability to
 - This rotation is an offset to the ParticleSystem's shape module.
 
 #### ColliderEffects' Speed Fading
-`float impactSpeedMultiplier` - `float rollingSpeedMultiplier` - 
-- Th
+`float impactSpeedMultiplier` - `float rollingSpeedMultiplier` - `float slidingSpeedMultiplier`
+- These multiply the speeds used for CollisionEffects' Particles' Speed Fading range. The reason for this control is that: sparks need sliding friction to be created (rollingSpeedMultiplier ~= 0), whereas dust doesn't care as much about whether the speed is from sliding or rolling. Just a couple more controls to get control over undesired behaviour.
+
+#### Speed
+`float constantSpeedMultiplier`
+- This is a constant multiplier of the ParticleSystem's main module's start speed. This is useful if you want particles to always be created with a minimum speed even if the CollisionEffects' object is moving very slowly
+
+`float speedMultiplierBySpeed`
+- This is how much the collision speed affects the start speed multiplier (this is the code used `mainModule.startSpeedMultiplier = startSpeedMultiplier * (constantSpeedMultiplier + speed * speedMultiplierBySpeed)`)
+

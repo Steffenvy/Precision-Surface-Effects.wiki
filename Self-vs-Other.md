@@ -23,6 +23,7 @@ Self is the object that is sampling the surface types of the other object.
 - GunShooter
    - GunShooter is "self"
 
-The object "other" needs to be able to be tested for what SurfaceType it represents, which means it needs a Marker or a valid Material name.
-
 The reason you need to remember that "self" means the object that is testing for SurfaceTypes, is because you have the 2 multiplier fields in the markers, and intuitively "self" seems like it should represent the object the component is attached to, but it is not. "Other" is always the object being queried. "Self" is the object querying. 
+
+
+The object "other" needs to be able to be tested for what SurfaceType it represents, which means it needs a Marker or a valid Material name.

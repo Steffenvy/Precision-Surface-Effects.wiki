@@ -1,4 +1,37 @@
 You can override the particles for a ParticleSet in a Blend by using a ParticleOverrides asset. 
 
-SurfaceParticles has the ability to call children SurfaceParticles prefabs, so that you can for example mix in some dusty particles along with fragment particles. A children SurfaceParticles doesn't call it's own children, this is essentially just to prevent the possibility of infinite loops.
+SurfaceParticles has the ability to 
 
+
+## SurfaceParticles.cs Script
+
+`SurfaceParticles[] children`
+- You can call children SurfaceParticles prefabs, so that you can for example mix in some dusty particles along with fragment particles. A children SurfaceParticles doesn't call it's own children (this is essentially just to prevent the possibility of infinite loops.)
+
+`SelfType selfType`
+- An enum in the range `IsSelf, IsOther, IsBoth`. It represents if these particles are coming from the collider ("self") or collidee ("other"), or both. These can be reversed in a SurfaceParticleSet or SurfaceParticleOverrides asset. The children **SurfaceParticles**es should be proper in relation to the parent though, because they are both given the same `flipSelf`.
+
+`bool inheritVelocities`
+- This should always be enabled unless you have performance problems
+
+`float inheritAmount`
+- This is how much the velocity inheritance diverges from the (weighted) average velocity, that means if it is 0, then all the particles inherit precisely the weighted average velocity, if it is 1 then particles inherit randomly between the object A and B's velocities. "Weighted average velocity" is the velocity if the inertia of both objects are averaged; if a ball hits a static collider then the weighted average velocity is 0, because the mass of the kinematic collider is "infinity".
+
+`Vector2 inheritSpreadRange`
+- This is similar to `inheritAmount`, but it gives the ability to shift the inherited velocity toward one of the objects, such as if you set the range to be (0.5, 1), and it doesn't care about the weighted average velocity: if you set the range to be (0.5, 0.5) then the velocity inherited will always be the straight up average between the velocities.
+
+`bool setColor`
+- Whether or not you want the color to be multiplied into the particles. This shouldn't be the case if the particles represent for example dust clouds or sparks.
+
+`float shapeRadiusScaler`
+- Collisions find an approximated collision surface radius (used in the ParticleSystem's shape module) by finding the average distance of the contact points to the average contact position. This is not a very good model, because e.g. boxes don't have a circular contact area. This field multiplies the radius found; it should perhaps be something like `0.5`.
+
+`float constantShapeRadius`
+- This number is added to the radius. It doesn't matter how many contacts or how large of an area the contacts cover, this number will always be added just the same. Perhaps this can be used to give a sort of exterior shockwave effect. 
+
+`Vector3 shapeRotationOffset`
+- This rotation is an offset to the ParticleSystem's shape module.
+
+#### ColliderEffects' Speed Fading
+`float impactSpeedMultiplier` - `float rollingSpeedMultiplier` - 
+- Th

@@ -15,10 +15,22 @@
    - `bool isBoth`
       - If you want the particles to be applied to both the "self" and "other" perspectives; ie, if this SurfaceParticleSet is designed to be used for an interaction from "self" SurfaceType x, against the "other" SurfaceTypeParticles x, where x==x (metal-metal, wood-wood, plastic-plastic). Or more succinctly: if this SurfaceType is the same as the one this SurfaceParticleSet will be used on.
 
-You provide the prefabs to be used for the SurfaceTypes. You can also control the count/size multipliers, whether to flip the particles, or even make the particles be created from both objects involved.
 
 ## SurfaceParticleOverrides
 You can override the particles for a ParticleSet in a Blend by using a ParticleOverrides asset. 
+
+`Override[] overrides`
+- Override is a class that overrides the interaction for a given SurfaceParticleSet:
+   - `SurfaceParticleSet particleSet`
+      - The ParticleSet that this override applies to
+   - `SurfaceParticles particles`
+      - The SurfaceParticles prefab that the particleSet will instead use in this interaction
+   - `ParticleMultipliers selfMultipliers` - `ParticleMultipliers otherMultipliers`
+      - These are some multipliers for the count/size for "self"/"other"
+   - `bool flipSelf`
+      - same as before, but used for this override
+   - `bool isBoth`
+      - same as before, but used for this override
 
 
 ## SurfaceParticles.cs Script

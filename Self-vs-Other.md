@@ -17,7 +17,7 @@ Self is the object that is sampling the surface types of the other object.
    - If A has a CollisionEffects component and B doesn't, then A is "self"
    - If both have CollisionEffects, then:
       - If A has a higher priority, then A is "self"; if B has a higher priority, then B is "self"
-      - If they have the same priority, then it is "random" whether A or B will be "self" within a frame.
+      - If they have the same priority, then it is "random" whether A or B will be "self" within a frame (and the other object being "other")
 - Footsteps
    - The object creating footsteps is "self"
 - GunShooter

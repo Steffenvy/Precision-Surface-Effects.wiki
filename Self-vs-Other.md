@@ -8,11 +8,11 @@ However they are separated into 2 fields:
 
 No matter where you find these fields, they all mean the same thing:
 
-- "Self" -> The colliding object
-- "Other" -> the object being collided against
+- "Self" -> The object querying (The colliding object)
+- "Other" -> The object being queried (The object being collided against)
 
 The difference between which is which is:
-Self is the object that is sampling the surface types of the other object. 
+**Self is the object that is sampling the surface types of the other object. **
 - Collision Effects:
    - If A has a CollisionEffects component and B doesn't, then A is "self"
    - If both have CollisionEffects, then:
@@ -23,7 +23,7 @@ Self is the object that is sampling the surface types of the other object.
 - GunShooter
    - GunShooter is "self"
 
-You _need_ to remember that "self" means the object that is testing for SurfaceTypes in the object "other", because you have the 2 multiplier fields in **Markers**, and intuitively "self" seems like it should represent the object the component is attached to, but it does not. 
+You _need_ to remember that "self" means the object that is testing for SurfaceTypes in the object "other", because you have the 2 multiplier fields in most of the **Markers**, and intuitively "self" feels like it should represent the object the Marker component is attached to, but it does not. 
 _**"Other" is always the object being queried. "Self" is the object that is querying.**_
 
 

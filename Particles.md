@@ -41,5 +41,23 @@ SurfaceParticles has the ability to
 - This is a constant multiplier of the ParticleSystem's main module's start speed. This is useful if you want particles to always be created with a minimum speed even if the CollisionEffects' object is moving very slowly
 
 `float speedMultiplierBySpeed`
-- This is how much the collision speed affects the start speed multiplier (this is the code used `mainModule.startSpeedMultiplier = startSpeedMultiplier * (constantSpeedMultiplier + speed * speedMultiplierBySpeed)`)
+- This is how much the collision speed affects the start speed multiplier (this is the code used `mainModule.startSpeedMultiplier = startSpeedMultiplier * (constantSpeedMultiplier + speed * speedMultiplierBySpeed)` where `startSpeedMultiplier` is cached at Awake).
+
+#### Count
+`ScaledAnimationCurve rateByForce`
+- The class `ScaledAnimationCurve` is essentially a lightweight helper class to deal with AnimationCurves easier. This is the code used:
+```
+public float Evaluate(float t)
+{
+    return constant + curveMultiplier * curve.Evaluate(t / curveRange);
+}
+```
+- `rateByForce` is how many particles should be emitted per second while force t is applied
+- You need to be careful with the points of the AnimationCurve. The curve would like to be evaluated from the range (0, maxForce) where maxForce is the largest forces you want. The easiest thing is to set `curveRange` to be maxForce, be it something like 10000, and set the AnimationCurve to be one of the built-in/default curves within the x range of (0, 1) and the y range of (0, 1). Your job is to shape the curve how you want, how convex, how concave, how whatever, but it would be good to remain within the x(0, 1) y(0, 1) range, and let the other more readable fields do the offset (constant) and scaling.
+
+`float countByInverseScaleExponent`
+- Further down you will see controls to scale the particles by the forces involved. This is used to decrease the number of particles depending on how large the particles are. The number of particles emitted is multiplied by: `1 / Mathf.Pow(scale, countByInverseScaleExponent)` where `scale` is the size multiplier for the particles.
+
+`ScaledAnimationCurve scalerByForce`
+- This is used to make the particles larger when the forces are larger
 

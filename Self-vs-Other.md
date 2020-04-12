@@ -45,4 +45,4 @@ The perspective of how you make these prefabs matters, sparks are particles crea
 
 But if you make one of these prefabs with the opposite perspective, the boolean `flipSelf` will reverse the perspective without you needing to create a prefab variant with an override. And the boolean `isBoth` means the particles will be created from both perspectives, this is how it should be in the case of Stone-x-Stone or Metal-x-Metal or Wood-x-Wood, etc.
 
-Giving control over the perspective allows you to properly use assymetrical ParticleSystem shapes if you want. It also means the size and count multipliers are applied properly.
+Giving control over the perspective allows you to properly use assymetrical ParticleSystem shapes if you want. It also means the size and count multipliers are applied only to the particles you want.

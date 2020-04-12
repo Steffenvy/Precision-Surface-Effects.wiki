@@ -1,4 +1,4 @@
-## SurfaceParticleSet
+# SurfaceParticleSet
 
 This is an asset that defines the particles to be used in an interaction with certain SurfaceTypes
 
@@ -18,7 +18,7 @@ This is an asset that defines the particles to be used in an interaction with ce
       - If you want the particles to be applied to both the "self" and "other" perspectives; ie, if this SurfaceParticleSet is designed to be used for an interaction from "self" SurfaceType x, against the "other" SurfaceTypeParticles x, where x==x (metal-metal, wood-wood, plastic-plastic). Or more succinctly: if this SurfaceType is the same as the one this SurfaceParticleSet will be used on.
 
 
-## SurfaceParticleOverrides
+# SurfaceParticleOverrides
 This is an asset that overrides the particles used for an interaction with given ParticleSets, against the objects that are relevant to the Blends that reference this (A (blend-using) Marker's gameObject, gameObjects that use a material used in a material blend override, etc.).
 
 `Override[] overrides`
@@ -35,7 +35,7 @@ This is an asset that overrides the particles used for an interaction with given
       - same as before, but used for this override
 
 
-## SurfaceParticles.cs Script
+# SurfaceParticles.cs Script
 
 `SurfaceParticles[] children`
 - You can call children SurfaceParticles prefabs, so that you can for example mix in some dusty particles along with fragment particles. A children SurfaceParticles doesn't call it's own children (this is essentially just to prevent the possibility of infinite loops.)

@@ -1,6 +1,21 @@
 ## SurfaceParticleSet
 
+`SurfaceData data`
+- This is the SurfaceData asset used to define the SurfaceTypes
 
+`SurfaceTypeParticles[] surfaceTypeParticles`
+- This is auto-resized to the data's surfaceTypes. You will have to reorder them yourself if you reorder the data's surfaceTypes
+- These define some particle interaction settings for the given SurfaceType:
+   - `SurfaceParticles particles`
+      - The SurfaceParticles prefab to be used.
+   - `ParticleMultipliers selfMultipliers` - `ParticleMultipliers otherMultipliers`
+      - The count/size multipliers for "self"/"other" (read the page "Self vs Other" if you don't know the difference)
+   - `bool flipSelf`
+      - If you want to reverse the ("self"/"other") perspective of the particles from the one the prefab was created with (its `selfType` enum field).
+   - `bool isBoth`
+      - If you want the particles to be applied to both the "self" and "other" perspectives; ie, if this SurfaceParticleSet is designed to be used for an interaction from "self" SurfaceType x, against the "other" SurfaceTypeParticles x, where x==x (metal-x-metal, wood-x-wood, plastic-x-plastic). Or more succinctly: if this SurfaceType is the same as the one this SurfaceParticleSet will be used on.
+
+You provide the prefabs to be used for the SurfaceTypes. You can also control the count/size multipliers, whether to flip the particles, or even make the particles be created from both objects involved.
 
 ## SurfaceParticleOverrides
 You can override the particles for a ParticleSet in a Blend by using a ParticleOverrides asset. 

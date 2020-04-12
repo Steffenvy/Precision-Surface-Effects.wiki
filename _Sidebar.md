@@ -3,12 +3,12 @@
 
  [Markers](Markers)
 
- [Self vs Other](Self-vs-Other)
-
  [Hardness](Hardness)
 
-## Assets
+## Particles
  [Particles](Particles)
+
+ [Self vs Other](Self-vs-Other)
 
 ## Scripts
  [Collision Effects](Collision-Effects)

@@ -3,6 +3,8 @@
 
  [Markers](Markers)
 
+ [Self vs Other](Self-vs-Other)
+
 ## Assets
  [Particles](Particles)
 

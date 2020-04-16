@@ -44,3 +44,5 @@ And for testing/debugging purposes:
 - **ArraycastTester** - For testing of weight blending using a line of raycasts. You should just use the **"Arraycast Tester"** prefab. This script is not performant, so you shouldn't leave Arraycast Testers just laying around. They do disable themselves on start though.
 
 ![arraycast-tester](https://user-images.githubusercontent.com/45214197/78464251-4d064180-76e7-11ea-9a2a-4173d6529ef7.png)
+
+- **CastSoundPerformanceTester** - Tests how long it takes to sample x number of times. Adding a marker to the object being tested should improve the speeds. You should use the **"Performance Tester"** prefab.

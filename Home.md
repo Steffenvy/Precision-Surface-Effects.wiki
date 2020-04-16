@@ -9,7 +9,7 @@ You should look at the examples, especially about the CollisionSounds script. Be
    Quite a complicated sampling system code-wise (But I've given some powerful scripts that do it for you). For example, this is the simplest way to play a sound:
 ```
 var outputs = soundSet.data.GetRaycastSurfaceTypes(pos, dir);
-outputs.Downshift();
+outputs.Downshift(); //albeit this function doesn't affect the 1st output, so it's not necessary for this
 soundSet.PlayOneShot(outputs[0], audioSource);
 ```
 (For "pos" you can use `transform.position`. For dir you can use `-transform.up`, `Vector3.down`, or `Physics.gravity`)

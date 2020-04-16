@@ -12,10 +12,8 @@ This is an asset that defines the particles to be used in an interaction with ce
       - The SurfaceParticles prefab to be used.
    - `ParticleMultipliers selfMultipliers` - `ParticleMultipliers otherMultipliers`
       - The count/size multipliers for "self"/"other" (read the page "Self vs Other" if you don't know the difference)
-   - `bool flipSelf`
-      - If you want to reverse the ("self"/"other") perspective of the particles from the one the prefab was created with (its `selfType` enum field).
-   - `bool isBoth`
-      - If you want the particles to be applied to both the "self" and "other" perspectives; ie, if this SurfaceParticleSet is designed to be used for an interaction from "self" SurfaceType x, against the "other" SurfaceTypeParticles x, where x==x (metal-metal, wood-wood, plastic-plastic). Or more succinctly: if this SurfaceType is the same as the one this SurfaceParticleSet will be used on.
+   - `OriginType originType`
+      - Other: if these particles are created from the other object, the collidee. Self: if these particles are coming from self, the collider. Both: if you want the particles to be applied to both the "self" and "other" perspectives; ie, if this SurfaceParticleSet is designed to be used for an interaction from "self" SurfaceType x, against the "other" SurfaceTypeParticles x, where x==x (metal-metal, wood-wood, plastic-plastic). Or more succinctly: if this SurfaceType is the same as the one this SurfaceParticleSet will be used on.
 
 
 # SurfaceParticleOverrides Asset
@@ -30,19 +28,15 @@ This is an asset that overrides the particles used for an interaction with given
       - The SurfaceParticles prefab that the particleSet will instead use in this interaction
    - `ParticleMultipliers selfMultipliers` - `ParticleMultipliers otherMultipliers`
       - These are some multipliers for the count/size for "self"/"other"
-   - `bool flipSelf`
+   - `OriginType originType`
       - same as before, but used for this override
-   - `bool isBoth`
-      - same as before, but used for this override
+
 
 
 # SurfaceParticles Component
 
 `SurfaceParticles[] children`
 - You can call children SurfaceParticles prefabs, so that you can for example mix in some dusty particles along with fragment particles. A children SurfaceParticles doesn't call it's own children (this is essentially just to prevent the possibility of infinite loops.)
-
-`SelfType selfType`
-- An enum in the range `IsSelf, IsOther, IsBoth`. It represents if these particles are coming from the collider ("self") or collidee ("other"), or both. These can be reversed in a SurfaceParticleSet or SurfaceParticleOverrides asset. The children **SurfaceParticles**es should be proper in relation to the parent though, because they are both given the same `flipSelf`.
 
 `bool inheritVelocities`
 - This should always be enabled unless you have performance problems

@@ -41,6 +41,6 @@ And for testing/debugging purposes:
 - **CastSoundTester** - For Ray/SphereCast testing. You should just use the **"Cast Sound Tester"** prefab.
 
 ![cast-sound-tester](https://user-images.githubusercontent.com/45214197/79076232-d249b180-7cf8-11ea-9473-e5bc82276202.png)
-- **ArraycastTester** - For testing of weight blending using a line of raycasts. You should just use the **"Arraycast Tester"** prefab. This script is not performant, so you shouldn't leave Arraycast Testers just laying around.
+- **ArraycastTester** - For testing of weight blending using a line of raycasts. You should just use the **"Arraycast Tester"** prefab. This script is not performant, so you shouldn't leave Arraycast Testers just laying around. They do disable themselves on start though.
 
 ![arraycast-tester](https://user-images.githubusercontent.com/45214197/78464251-4d064180-76e7-11ea-9a2a-4173d6529ef7.png)

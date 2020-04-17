@@ -52,7 +52,7 @@ _**If a lot of sounds are occurring, there can be quite a lot of popping if you 
          - Scale the force down
       - Volume multiplier is almost the same as force multiplier, however the force multiplier also affects the force tested against `forceChangeToImpact`.
       - These scalers apply only to sounds, not particles.
-      - These scalers do not apply to the vibration sound, but you can synchronize the multipliers with a CEVibrationScaling.cs component (CE for Collision Effects). The reason is that a vibration sound should be able to receive forces from sources other than the CollisionEffects, such as bullet impacts.
+      - These scalers do not apply to the vibration sound, but you can synchronize the multipliers with a CEVibrationScaling.cs component (CE for Collision Effects) (That script only applies in editor mode however, not runtime). The reason is that a vibration sound should be able to receive forces from sources other than the CollisionEffects, such as bullet impacts.
 
 ### Impact Sound
 `AudioSource[] audioSources`

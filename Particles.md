@@ -8,11 +8,13 @@ This is an asset that defines the particles to be used in an interaction with ce
 `SurfaceTypeParticles[] surfaceTypeParticles`
 - This is auto-resized to the data's surfaceTypes. You will have to reorder them yourself if you reorder the data's surfaceTypes
 - These define some particle interaction settings for the given SurfaceType:
-   - `SurfaceParticles particles`
-      - The SurfaceParticles prefab to be used.
-   - `ParticleMultipliers selfMultipliers` - `ParticleMultipliers otherMultipliers`
+   - `Particles[] particles`
+   - A class containing some settings for particles.
+      - `SurfaceParticles particles`
+      - The SurfaceParticles prefab to be used
+      - `ParticleMultipliers selfMultipliers` - `ParticleMultipliers otherMultipliers`
       - The count/size multipliers for "self"/"other" (read the page "Self vs Other" if you don't know the difference)
-   - `OriginType originType`
+      - `OriginType originType`
       - Other: if these particles are created from the other object, the collidee. Self: if these particles are coming from self, the collider. Both: if you want the particles to be applied to both the "self" and "other" perspectives; ie, if this SurfaceParticleSet is designed to be used for an interaction from "self" SurfaceType x, against the "other" SurfaceTypeParticles x, where x==x (metal-metal, wood-wood, plastic-plastic). Or more succinctly: if this SurfaceType is the same as the one this SurfaceParticleSet will be used on.
 
 
@@ -24,12 +26,8 @@ This is an asset that overrides the particles used for an interaction with given
 - Override is a class that overrides the interaction for a given SurfaceParticleSet:
    - `SurfaceParticleSet particleSet`
       - The ParticleSet that this override applies to
-   - `SurfaceParticles particles`
-      - The SurfaceParticles prefab that the particleSet will instead use in this interaction
-   - `ParticleMultipliers selfMultipliers` - `ParticleMultipliers otherMultipliers`
-      - These are some multipliers for the count/size for "self"/"other"
-   - `OriginType originType`
-      - same as before, but used for this override
+   - `Particles[] particles`
+      - Same as before, but used for this override
 
 
 

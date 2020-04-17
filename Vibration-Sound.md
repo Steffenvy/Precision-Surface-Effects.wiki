@@ -1,4 +1,4 @@
-#BasicVibrationSound.cs
+# BasicVibrationSound.cs
 
 `SoundScaling scaling`
 - Scales the speeds and forces given. It is probably a good idea to use the script CEVibrationScaling.cs (Collision-Effects Vibration Scaling) to synchronize the multipliers from this component and the CollisionEffects component.

@@ -6,6 +6,7 @@ _Warning:_ Using CollisionEffects on a fast downward rigidbody which is not 'Con
 
 
 Speculative impacts must be enabled for 'Continuous Speculative' Rigidbodies.
+
 `doImpactByForceChange` is an inferior alternative to `doSpeculativeImpacts`. You shouldn't need both enabled.
 
 

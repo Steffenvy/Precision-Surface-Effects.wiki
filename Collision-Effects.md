@@ -17,7 +17,7 @@ The **maxVolume** settings are essentially only to make the game more pleasant, 
 _**If a lot of sounds are occurring, there can be quite a lot of popping if you don't increase your "Max Real Voices" in project settings' audio tab**_
 
 
-## CollisionEffects Script
+## CollisionEffects.cs Component
 
 `bool findMeshColliderSubmesh`
 - If enabled, it will use a raycast to find the submesh of a non-convex MeshCollider
@@ -109,7 +109,7 @@ This shares a lot of similar fields to the Impact Sounds, these are the differen
 - This is the time in seconds to smoothly interpolate the pitch
 
 `float frictionNormalForceMultiplier `
-This multiplies the force that is along the contact normal, because friction sound generally cares most about forces perpendicular to the surface normal. 
+This multiplies the force that is along the contact normal, because friction sound generally cares most about forces perpendicular to the surface normal.
 
 ### Vibration Sound
 `AudioSource audioSource`

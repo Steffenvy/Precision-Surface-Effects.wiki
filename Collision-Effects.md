@@ -5,6 +5,10 @@
 _Warning:_ Using CollisionEffects on a fast downward rigidbody which is not 'Continuous Speculative', (and especially if the impactCooldown is higher than 0), can make the wrong sounds if a collider it will hit is too thin and close above the (for example) TerrainCollider. This happens because the discrete physics steps happen too infrequently to resolve the Collider before it reaches the TerrainCollider below (so it makes the sounds expected for colliding with the TerrainCollider, and if the cooldown is higher than 0 it can additionally prevent the proper Collider's sound from playing).
 
 
+Speculative impacts must be enabled for 'Continuous Speculative' Rigidbodies.
+`doImpactByForceChange` is an inferior alternative to `doSpeculativeImpacts`. You shouldn't need both enabled.
+
+
 The **maxVolume** settings are essentially only to make the game more pleasant, because with massive objects the volume would hurt your ear, especially so in real life with such huge impacts, but games are meant to be fun.
 
 
@@ -21,9 +25,15 @@ _**If a lot of sounds are occurring, there can be quite a lot of popping if you 
 `float impactCooldown`
 - This prevents multiple impacts shortly after each other
 
+`bool doSpeculativeImpacts`
+- This predicts when a new impact should occur during OnCollisionStay. This is useful because frequently an object will tilt and fall while remaining in contact, but a sound should still be made.
+`float separationThresholdMultiplier`
+- The default bias threshold used to determine if a ContactPoint is in contact or not is 0.01 meters. Depending on the scale of your objects you might need to increase or decrease this multiplier.
+`float minimumAngleDifference`
+- The minimum angle a new ContactPoint has to be from all the other ContactPoints, to be considered a new impact.
 
 `bool doImpactByForceChange` - `float forceChangeToImpact`
-- This allows an impact to be generated during OnCollisionStay if the change in forces is sudden enough. This is useful because frequently an object will tilt and fall while remaining in contact, but a sound should still be made
+- This is an inferior alternative to `doSpeculativeImpacts`. This allows an impact to be generated during OnCollisionStay if the change in forces is sudden enough.
 - This is that threshold, the change required
 
 ## Sounds
@@ -31,16 +41,17 @@ _**If a lot of sounds are occurring, there can be quite a lot of popping if you 
 - This is the soundSet used for the Impact and Friction sound
 
 ### Scaling
-`float soundSpeedMultiplier`
-`float soundForceMultiplier`
-`float totalVolumeMultiplier`
-`float totalPitchMultiplier`
-- These are used to easily scale certain aspects of the sounds, for example if you want to scale up a sphere you likely want to:
-   - Scale the pitch down
-   - Scale the speed down
-   - Scale the force down
-- Volume multiplier is almost the same as force multiplier, however the force multiplier also affects the force tested against `forceChangeToImpact`.
-- These scalers apply only to sounds, not particles.
+`SoundScaling soundScaling`
+   - `float soundSpeedMultiplier`
+   - `float soundForceMultiplier`
+   - `float totalVolumeMultiplier`
+   - `float totalPitchMultiplier`
+      - These are used to easily scale certain aspects of the sounds, for example if you want to scale up a sphere you likely want to:
+         - Scale the pitch down
+         - Scale the speed down
+         - Scale the force down
+      - Volume multiplier is almost the same as force multiplier, however the force multiplier also affects the force tested against `forceChangeToImpact`.
+      - These scalers apply only to sounds, not particles.
 
 ### Impact Sound
 `AudioSource[] audioSources`
@@ -104,39 +115,13 @@ This multiplies the force that is along the contact normal, because friction sou
 `bool doVibrationSound`
 - You can disable the vibration sound (for performance)
 
-`float volumeByForce`
-- Scales the volume by the forces involved
-
-`float basePitch`
-- The default pitch at 0 speed
-
-`float pitchBySpeed`
-- Increases the pitch by the speeds involved
-
-`float smoothTime`
-- This is used to interpolate the pitch and volume. The reason it's needed is because the physics (FixedUpdate) interval is not the same as the default, Update. This is mostly put into effect for when the volume increases (such as on impact) because the decay rates smoothly decrease the volume.
-
-`float maxForce`
-- This is used to clamp the forces stored, this can be important if let's say an object is hit with a gajillion newtons, the decaying would take a long time to fade the volume, because although the volume would like to be ear splitting (let's say 100000 volume), it would have to be clamped to 1 or lower, so it would ring at the same volume for a very long time. 
-
-`float maxVolume`
-- To clamp the volume, to prevent massive objects from irritating the player's ears (like they would realistically, in real life).
-
-#### (Force) Decay
-`float exponentialDecay`
-- The decay that doesn't regard itself with the size of the current force, it is a multiplier like this: `*= 1 / (1 + Time.deltaTime * exponentialDecay)`
-
-`float linearDecay`
-- Linearly decreases the force. This is helpful to silence the volume quickly, because the exponential decay would never reach 0, and at small values it would remain an active AudioSource (although I do check audibility based on the arbitrary constant: `0.00001`).
-
-#### Contribution
-`float frictionForceMultiplier`
-`float frictionSpeedMultiplier`
-
-`float impactForceMultiplier`
-`float impactSpeedMultiplier`
-
+`VibrationContribution vibrationContribution`
 - These allow you control over how much of Friction/Impact is taken into account
+   - `float frictionForceMultiplier`
+   - `float frictionSpeedMultiplier`
+
+   - `float impactForceMultiplier`
+   - `float impactSpeedMultiplier`
 - Friction Sound only contributes if it's enabled
 
 ## Particles

@@ -1,4 +1,4 @@
-
+# Collision Effects
 
 
 
@@ -16,7 +16,7 @@ The **maxVolume** settings are essentially only to make the game more pleasant, 
 _**If a lot of sounds are occurring, there can be quite a lot of popping if you don't increase your "Max Real Voices" in project settings' audio tab**_
 
 
-# Script
+## CollisionEffects.cs Component
 
 `bool findMeshColliderSubmesh`
 - If enabled, it will use a raycast to find the submesh of a non-convex MeshCollider

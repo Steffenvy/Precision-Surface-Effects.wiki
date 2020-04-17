@@ -1,3 +1,7 @@
+<!-- WIKIDOC PDFONLY
+<h1>###_WIKIDOC_TITLE_###</h1>
+WIKIDOC PDFONLY -->
+
 Hardness is a part of the SurfaceOutputs result that you get from sampling. You can use it to apply less damage on impact if you e.g. fall into dirt vs concrete. It also affects how big the particles of an impact are.
 
 To me I think of the (arbitrary unit) of hardness to be similar to this:

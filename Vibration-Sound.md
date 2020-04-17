@@ -1,8 +1,12 @@
+<!-- WIKIDOC PDFONLY
+<h1>###_WIKIDOC_TITLE_###</h1>
+WIKIDOC PDFONLY -->
+
 These can be applied to static geometry.
 
 You should always use a **VibrationMarker** to point to a vibration sound, otherwise if something collides it won't know if or where a VibrationSound exists. You should add the component even if you are using a **CollisionEffects**, because a higher priority **CollisionEffects** will need to know the existence of the other object's vibration sound.
 
-# BasicVibrationSound.cs
+## BasicVibrationSound.cs
 
 `SoundScaling scaling`
 - Scales the speeds and forces given. It is probably a good idea to use the script CEVibrationScaling.cs (Collision-Effects Vibration Scaling) to synchronize the multipliers from this component and the CollisionEffects component.

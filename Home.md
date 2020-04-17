@@ -136,10 +136,8 @@ WIKIDOC TOCXSL -->
 <!-- end of config section -->
 
 <!-- WIKIDOC PDFONLY
-<h1>Preface</h1>
+<h1>Precision Surface Effects</h1>
 WIKIDOC PDFONLY -->
-
-
 
 
 

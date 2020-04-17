@@ -1,3 +1,7 @@
+<!-- WIKIDOC PDFONLY
+<h1>###_WIKIDOC_TITLE_###</h1>
+WIKIDOC PDFONLY -->
+
 Depending on "maxOutputCount", you can receive more than 1 SoundType. The highest weighted sounds will be given priority when culling the list to the max count. 
 You are also given control over the minimumWeight. Any sounds with lower weight than this are smoothly culled away, this means that even if a surface has e.g. 1% weight of dirt, it doesn't have to waste resources playing that sound (so long as the minimumWeight you set is 0.01 or larger). 
 

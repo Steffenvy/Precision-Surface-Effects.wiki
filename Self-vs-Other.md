@@ -1,3 +1,7 @@
+<!-- WIKIDOC PDFONLY
+<h1>###_WIKIDOC_TITLE_###</h1>
+WIKIDOC PDFONLY -->
+
 Blends, Collision Effects, Particle Overrides, and Particle Sets all have control over a multiplier struct called `ParticleMultipliers`
 - `float countMultiplier`
 - `float sizeMultiplier`
@@ -32,8 +36,8 @@ The object "other" needs to indicate what SurfaceType it represents; it needs a 
 
 ### Flipping
 
-In ParticleSets and ParticleOverrides, you have control over the booleans: `flipSelf` and `isBoth`.
-What FlipSelf does is it reverses the selfType of the SurfaceParticles prefab/s. The idea is that a SurfaceParticles prefab is designed around either the:
+In ParticleSets and ParticleOverrides, you have control over the enum OriginType
+The idea is that a SurfaceParticles prefab is designed around either:
 - The damage particles coming from "other".
 - The damage particles coming from "self"
 - Both
@@ -43,6 +47,6 @@ And by "damage" particles I mean shrapnel/fragments/smoke/feathers/sparks/etc.
 
 The perspective of how you make these prefabs matters, sparks are particles created FROM a metal ball striking stone. Stone particles are created FROM the stone being striked.
 
-But if you make one of these prefabs with the opposite perspective, the boolean `flipSelf` will reverse the perspective without you needing to create a prefab variant with an override. And the boolean `isBoth` means the particles will be created from both perspectives, this is how it should be in the case of Stone-x-Stone or Metal-x-Metal or Wood-x-Wood, etc.
+When designing the prefab, the perspective is at the default: Other. You can easily just change the perspective using the ```rotationOffset```
 
 Giving control over the perspective allows you to properly use assymetrical ParticleSystem shapes if you want. It also means the size and count multipliers are applied only to the particles you want.

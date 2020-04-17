@@ -1,3 +1,10 @@
+<!-- WIKIDOC PDFONLY examplewithname
+<table CELLPADDING="3" 
+...
+</table>
+WIKIDOC PDFONLY -->
+
+
 You should look at the examples, especially about the CollisionSounds script. Because a lot of the default script values are arbitrary, but the proper values are assigned to the prefabs, depending on what sounds good, but that means that the values aren't magic numbers either, they're just the numbers that they were left at after solving the audio problems that came up.
 
 ### 

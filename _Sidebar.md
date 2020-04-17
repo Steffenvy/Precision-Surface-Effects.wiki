@@ -15,6 +15,8 @@
 ## Scripts
  [Collision Effects](Collision-Effects)
 
+ [Vibration Sound](Vibration-Sound)
+
  [Footsteps](Footsteps)
 
  [Coding Yourself](Coding-Yourself)

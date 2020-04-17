@@ -1,6 +1,6 @@
 These can be applied to static geometry.
 
-You should always use a **VibrationMarker** to point to a vibration sound, otherwise if something collides it won't know of it. You should add the component even if you are using a **CollisionEffects**, because a higher priority **CollisionEffects** will need to know the existence of the other object's vibration sound.
+You should always use a **VibrationMarker** to point to a vibration sound, otherwise if something collides it won't know if or where a VibrationSound exists. You should add the component even if you are using a **CollisionEffects**, because a higher priority **CollisionEffects** will need to know the existence of the other object's vibration sound.
 
 # BasicVibrationSound.cs
 

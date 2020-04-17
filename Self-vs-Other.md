@@ -36,7 +36,7 @@ The object "other" needs to indicate what SurfaceType it represents; it needs a 
 
 ### Flipping
 
-In ParticleSets and ParticleOverrides, you have control over the enum OriginType
+In ParticleSets and ParticleOverrides, you have control over the enum OriginType.
 The idea is that a SurfaceParticles prefab is designed around either:
 - The damage particles coming from "other".
 - The damage particles coming from "self"
